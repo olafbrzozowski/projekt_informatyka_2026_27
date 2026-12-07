@@ -1,0 +1,21 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "Win32-MinGW-SFML",
+            
+            "compilerPath": "C:\\\\Users\\\\olafb\\\\Downloads\\\\winlibs-x86_64-posix-seh-gcc-14.2.0-mingw-w64ucrt-12.0.0-r2\\\\mingw64\\\\bin\\\\g++.exe",
+            "intelliSenseMode": "gcc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:\\\\Users\\\\olafb\\\\Downloads\\\\SFML-3.1.0-windows-gcc-14.2.0-mingw-64-bit\\\\SFML-3.1.0\\\\include"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE"
+            ]
+        }
+    ]
+}
