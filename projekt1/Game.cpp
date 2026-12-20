@@ -1,9 +1,11 @@
 #include "Game.h"
 #include "Gamestate.h"
+#include <algorithm>
 #include <fstream>
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <sstream>
+#include <string>
 
 Game::Game()
     : m_window(sf::VideoMode({640u, 480u}), "Arkanoid test"),
@@ -31,6 +33,9 @@ void Game::processEvents()
 {
     while (const std::optional event = m_window.pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
+            if (m_screen == Screen::Playing) {
+                finishGame('L');
+            }
             m_window.close();
         }
 
@@ -53,7 +58,14 @@ void Game::processEvents()
                             gamestate.applyToGamestate(m_paletka, m_pilka, m_bloki);
                             m_score = BLOCK_COLUMNS * BLOCK_ROWS -
                                       static_cast<int>(m_bloki.size());
+                            m_hasLastResult = false;
                             m_screen = Screen::Playing;
+                            if (std::all_of(m_bloki.begin(), m_bloki.end(),
+                                    [](const Stone& stone) {
+                                        return stone.isDestroyed();
+                                    })) {
+                                finishGame('W');
+                            }
                         }
                     } else {
                         m_window.close();
@@ -65,7 +77,7 @@ void Game::processEvents()
                     m_screen = Screen::Menu;
                 }
             } else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
-                m_screen = Screen::Menu;
+                finishGame('L');
             }
         }
     }
@@ -117,10 +129,18 @@ void Game::update(sf::Time dt)
     if (m_pilka.collidePaddle(m_paletka)) {
         std::cout << "HIT PADDLE\n";
     }
+
+    if (std::all_of(m_bloki.begin(), m_bloki.end(),
+            [](const Stone& stone) {
+                return stone.isDestroyed();
+            })) {
+        finishGame('W');
+        return;
+    }
+
     if (m_pilka.getY() - m_pilka.getRadius() > HEIGHT) {
         std::cout << "MISS! KONIEC GRY\n";
-        saveResult();
-        m_screen = Screen::Results;
+        finishGame('L');
     }
 }
 
@@ -160,6 +180,7 @@ void Game::setupBlocks() {
 
 void Game::resetGame() {
     m_score = 0;
+    m_hasLastResult = false;
     m_paletka.setPosition(320.f, 440.f);
     m_pilka.setPosition(320.f, 200.f);
     m_pilka.setVelocity(4.f, 3.f);
@@ -174,12 +195,14 @@ void Game::loadResults() {
     }
 
     m_results.clear();
-    int score = 0;
-    while (file >> score) {
-        m_results.push_back(score);
-    }
-    if (!file.eof()) {
-        std::cerr << "Nie mozna odczytac pliku results.txt.\n";
+    std::string line;
+    while (std::getline(file, line)) {
+        std::istringstream row(line);
+        Result result{0, 'L'};
+        if (row >> result.score) {
+            row >> result.status;
+            m_results.push_back(result);
+        }
     }
     if (m_results.size() > MAX_SAVED_RESULTS) {
         m_results.erase(m_results.begin(),
@@ -188,9 +211,18 @@ void Game::loadResults() {
     }
 }
 
-void Game::saveResult() {
-    std::vector<int> recentResults = m_results;
-    recentResults.push_back(m_score);
+void Game::finishGame(char status) {
+    saveResult(status);
+    m_screen = Screen::Results;
+    std::cout << (status == 'W' ? "WYGRANA!\n" : "PRZEGRANA!\n");
+}
+
+void Game::saveResult(char status) {
+    m_lastResult = {m_score, status};
+    m_hasLastResult = true;
+
+    std::vector<Result> recentResults = m_results;
+    recentResults.push_back(m_lastResult);
     while (recentResults.size() > MAX_SAVED_RESULTS) {
         recentResults.erase(recentResults.begin());
     }
@@ -199,15 +231,15 @@ void Game::saveResult() {
     }
 }
 
-bool Game::writeResults(const std::vector<int>& results) {
+bool Game::writeResults(const std::vector<Result>& results) {
     std::ofstream file("results.txt", std::ios::trunc);
     if (!file.is_open()) {
         std::cerr << "Nie mozna zapisac wyniku do pliku results.txt.\n";
         return false;
     }
 
-    for (const int score : results) {
-        file << score << '\n';
+    for (const Result& result : results) {
+        file << result.score << ' ' << result.status << '\n';
     }
     file.close();
     if (!file) {
@@ -220,15 +252,26 @@ bool Game::writeResults(const std::vector<int>& results) {
 void Game::renderResults() {
     sf::Text text(m_menu.getFont());
     std::ostringstream resultsText;
+    if (m_hasLastResult) {
+        resultsText << "Runda: "
+                    << (m_lastResult.status == 'W'
+                            ? "WYGRANA"
+                            : "PRZEGRANA")
+                    << " (" << m_lastResult.score << " klockow)\n\n";
+    }
+
     if (m_results.empty()) {
         resultsText << "Brak zapisanych wynikow.";
     } else {
-        resultsText << "Ostatnie wyniki (zniszczone klocki):\n\n";
+        resultsText << "Ostatnie wyniki:\n\n";
         const std::size_t firstResult = m_results.size() > MAX_SAVED_RESULTS
             ? m_results.size() - MAX_SAVED_RESULTS
             : 0;
         for (std::size_t i = m_results.size(); i > firstResult; --i) {
-            resultsText << m_results[i - 1] << '\n';
+            const Result& result = m_results[i - 1];
+            resultsText << result.score << ' '
+                        << (result.status == 'W' ? "W - WYGRANA" : "L - PRZEGRANA")
+                        << '\n';
         }
     }
     resultsText << "\nEnter lub Escape - powrot do menu";

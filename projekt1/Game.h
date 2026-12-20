@@ -15,6 +15,11 @@ class Game {
             Results
         };
 
+        struct Result {
+            int score;
+            char status;
+        };
+
         static constexpr float WIDTH = 640.f;
         static constexpr float HEIGHT = 480.f;
         static constexpr int BLOCK_COLUMNS = 6;
@@ -26,8 +31,10 @@ class Game {
         Paletka m_paletka;
         Pilka m_pilka;
         std::vector<Stone> m_bloki;
-        std::vector<int> m_results;
+        std::vector<Result> m_results;
         int m_score = 0;
+        Result m_lastResult{0, 'L'};
+        bool m_hasLastResult = false;
         Menu m_menu;
         Screen m_screen = Screen::Menu;
 
@@ -46,7 +53,8 @@ class Game {
         void resetGame();
         void setupBlocks();
         void loadResults();
-        void saveResult();
-        bool writeResults(const std::vector<int>& results);
+        void finishGame(char status);
+        void saveResult(char status);
+        bool writeResults(const std::vector<Result>& results);
         void renderResults();
 };  
