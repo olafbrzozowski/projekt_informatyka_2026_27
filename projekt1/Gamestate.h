@@ -8,10 +8,10 @@ class Pilka;
 
 class Gamestate {
     private:
-        sf::Vector2f paddlePosition; // pozycja paletki.
-        sf::Vector2f ballPosition;// pozycja piłki.
-        sf::Vector2f ballVelocity; // wektor prędkości piłki (niezbędny, by po wczytaniu piłka leciała w tę samą stronę).
-        std::vector<BlockData> blocks; // lista stanów wszystkich klocków.
+        sf::Vector2f paddlePosition;
+        sf::Vector2f ballPosition;
+        sf::Vector2f ballVelocity;
+        std::vector<BlockData> blocks;
     
     public:
         void capture(const Paletka&, const Pilka&, const std::vector<Stone>&);

@@ -57,13 +57,12 @@ bool Pilka::collidePaddle(const Paletka& p) {
         y + radius >= pY - pHeight / 2.f &&
         y - radius <= pY + pHeight / 2.f) {
         vy = -std::abs(vy); 
-        y = pY - pHeight / 2.f - radius; // zeby sie nie kleilo
+        y = pY - pHeight / 2.f - radius;
         shape.setPosition({x, y});
         return true;
     }
     return false;
 }
-//ponizej nowe
 bool Pilka::collideStone(Stone& stone) {
     if (stone.isDestroyed()) {
         return false;

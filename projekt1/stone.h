@@ -1,4 +1,4 @@
-#pragma once //zeby uniknac podwojnej deklaracji
+#pragma once
 #include <SFML/Graphics.hpp>
 #include <array>
 

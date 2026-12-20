@@ -25,7 +25,6 @@ public:
     void collideWalls(float width, float height);
 
     bool collidePaddle(const Paletka& p);
-    //ponizej nowe
     bool collideStone(Stone& stone);
 
     void draw(sf::RenderTarget& target) const;
