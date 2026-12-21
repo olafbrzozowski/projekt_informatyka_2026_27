@@ -6,12 +6,19 @@ W tym dokumencie umieszczone są zrzuty ekranu pokazujące najważniejsze elemen
 
 Menu głowne podzielone jest na 4 wiersze, z któych każdy pełni swoją funkcję:
  - [Nowa gra](zrzuty-ekranu.md#nowa-gra)
+
  ![Nowa gra](obrazy/menu.png)
+
  - [Ostatnie wyniki](zrzuty-ekranu.md#ostatnie-wyniki)
+
  ![Ostatnie wyniki](obrazy/ostatnie_wyniki.png)
+
  - [Wczytaj ostatni zapis gry](zrzuty-ekranu.md#wczytaj-ostatni-zapis-gry)
+
  ![Wczytaj ostatni zapis gry](obrazy/wczytaj_ostatni.png)
+
  - [Wyjscie](zrzuty-ekranu.md#wyjscie)
+ 
  ![Wyjscie](obrazy/wyjscie.png)
 
 ## Nowa gra
