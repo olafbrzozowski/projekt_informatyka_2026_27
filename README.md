@@ -30,15 +30,7 @@ Gra jest przygotowana dla 64-bitowego Windows. Czcionka jest wczytywana z system
 
 ### Kompilacja ze źródeł
 
-Do kompilacji potrzebne są kompilator MinGW-w64 GCC oraz biblioteka SFML 3.1.0 zbudowana dla zgodnego MinGW. Poniższe polecenia uruchom w **Git CMD** lub **Windows CMD**, w folderze `projekt1`. Ustaw `SFML` na lokalizację swojej instalacji SFML:
-
-```bat
-set "SFML=C:\sciezka\do\SFML-3.1.0"
-g++ -std=c++17 main.cpp Game.cpp Gamestate.cpp menu.cpp Paletka.cpp Pilka.cpp Stone.cpp -I"%SFML%\include" -L"%SFML%\lib" -lsfml-graphics -lsfml-window -lsfml-system -o app.exe
-```
-
-Kompilator musi być dostępny w `PATH`. Po kompilacji wymagane biblioteki SFML i MinGW muszą znajdować się obok `app.exe` albo ich foldery muszą być dostępne przez `PATH`. Do uruchomienia gry pliki `gamestate.txt` i `results.txt` powinny być w bieżącym folderze roboczym; najprościej uruchamiać grę z folderu `projekt1`.
-
+Do kompilacji potrzebne są kompilator MinGW-w64 GCC oraz biblioteka SFML 3.1.0 zbudowana dla zgodnego MinGW.
 ### Dokumentacja
 
 - [Zrzuty ekranu](projekt1/dokumentacja/zrzuty-ekranu.md)
